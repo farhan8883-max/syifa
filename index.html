@@ -100,6 +100,11 @@ background:linear-gradient(135deg,#ffc2d9,var(--lav));box-shadow:0 8px 18px rgba
 .why .f{background:linear-gradient(135deg,#ff9ac0,var(--rose));font-size:38px}
 .why .b{background:var(--cream);transform:rotateY(180deg);font-size:14.5px;line-height:1.35;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+/* tambahan: umur */
+#p1,#p5{justify-content:safe center}
+#p1>*{flex-shrink:0}
+.umur{flex-shrink:0;background:rgba(255,255,255,.75);border:3px solid #fff;border-radius:22px;padding:10px 20px;margin-bottom:18px;font-size:14px}
+.umur b{display:block;font-family:'Dancing Script',cursive;font-size:34px;color:var(--rose)}
 </style>
 </head>
 <body>
@@ -110,10 +115,12 @@ background:linear-gradient(135deg,#ffc2d9,var(--lav));box-shadow:0 8px 18px rgba
 
 <!-- 1. Pembuka -->
 <div id="p1" class="page on">
-  <div class="photo"><img src="p10.png" alt="" onerror="this.parentNode.style.display='none'"></div>
+  <div class="photo"><img src="p10.png" alt="" onerror="this.onerror=null;this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2266%22 font-size=%2245%22 text-anchor=%22middle%22>💗</text></svg>'"></div>
   <h1 id="t1">Ada yang spesial hari ini…</h1>
   <p class="sub">Seseorang lagi nambah umur dan aku punya kejutan kecil.</p>
-  <button class="pulse" data-go="p2">Buka Kejutan 🎁</button>
+  <div class="umur"></div>
+  <div class="umur" id="mundur"></div>
+  <button id="buka" style="display:none" data-go="p2">Buka Kejutan 🎁</button>
 </div>
 
 <!-- 2. Kue -->
@@ -136,12 +143,12 @@ background:linear-gradient(135deg,#ffc2d9,var(--lav));box-shadow:0 8px 18px rgba
   <div class="env" id="env"><div class="env-back"></div><div class="env-flap"></div><div class="env-front"></div><div class="seal">💗</div></div>
   <p class="sub" id="hint">Ketuk amplopnya ya</p>
   <div class="letter" id="letter" style="display:none"></div>
-  <div class="nexts"><button id="to4" style="display:none" data-go="pF">Lihat kenangan kita 📸</button></div>
+  <div class="nexts"><button id="to4" style="display:none" data-go="pF">Lihat foto kamu 📸</button></div>
 </div>
 
 <!-- Foto membentuk hati -->
 <div id="pF" class="page">
-  <h1>Kenangan Kita 💞</h1>
+  <h1>Foto Kamu 💞</h1>
   <p class="sub">Ketuk foto untuk memperbesar.</p>
   <div class="stage"><div class="ring" id="ring"></div><div class="center-t">Syifa 💗</div></div>
   <button class="pulse" data-go="pG">Lanjut 🎞️</button>
@@ -150,7 +157,7 @@ background:linear-gradient(135deg,#ffc2d9,var(--lav));box-shadow:0 8px 18px rgba
 <!-- Galeri berjalan -->
 <div id="pG" class="page">
   <div class="cols" id="cols"></div>
-  <div class="gal-t"><h1>Perjalanan Kita 🎞️</h1></div>
+  <div class="gal-t"><h1>Kamu Itu… 🌸</h1></div>
   <div class="gal-b"><button class="pulse" data-go="pR">Lanjut ✨</button></div>
 </div>
 
@@ -159,7 +166,15 @@ background:linear-gradient(135deg,#ffc2d9,var(--lav));box-shadow:0 8px 18px rgba
   <h1>Kenapa Kamu Spesial 💕</h1>
   <p class="sub">Ketuk tiap hati untuk membukanya.</p>
   <div class="whys" id="whys"></div>
-  <button id="toK" style="display:none" data-go="p4">Ke kado 🎁</button>
+  <button id="toK" style="display:none" data-go="pM">Main game dulu 🎮</button>
+</div>
+
+<!-- Game -->
+<div id="pM" class="page">
+  <h1>Tangkap Durian 🍈</h1>
+  <p class="sub" id="skor">Geser keranjangnya. Kumpulkan 17 poin!</p>
+  <canvas id="game" style="width:min(92vw,380px);height:52vh;border-radius:22px;border:3px solid #fff;background:rgba(255,255,255,.55);touch-action:none;margin-bottom:14px;flex-shrink:0"></canvas>
+  <div class="nexts"><button id="toG" style="display:none" data-go="p4">Ambil kadomu 🎁</button></div>
 </div>
 
 <!-- 4. Kado -->
@@ -178,6 +193,7 @@ background:linear-gradient(135deg,#ffc2d9,var(--lav));box-shadow:0 8px 18px rgba
   <h1 id="finalT"></h1>
   <p class="sub" style="font-size:clamp(18px,4vw,24px)" id="finalS"></p>
   <p class="sub" id="days"></p>
+  <div class="umur"></div>
   <button id="again">Ulangi dari awal 🔁</button>
 </div>
 
@@ -186,28 +202,29 @@ background:linear-gradient(135deg,#ffc2d9,var(--lav));box-shadow:0 8px 18px rgba
 const NAMA = "Syifa";
 const SURAT = [
  `Hai ${NAMA} 💗`,
- `Selamat ulang tahun ya! Hari ini hari kamu, jadi kamu berhak makan kue sepuasnya dan kebanjiran doa baik.`,
- `Makasih sudah jadi teman yang seru dan bikin hari-hariku lebih berwarna.`,
- `Semoga tahun ini penuh hal baik, sehat selalu, dan semua mimpimu pelan-pelan jadi nyata.`,
- `Aku senang punya teman kayak kamu. Tetap jadi ${NAMA} yang bikin orang di sekitarnya nyaman ya 🌷`
+ `Selamat ulang tahun yang ke-17! Selamat Sweet Seventeen 🎉`,
+ `Semoga di umur 17 ini kamu selalu diberi kesehatan, umur yang berkah, dan hati yang tenang.`,
+ `Semoga sekolahmu lancar, ilmumu bermanfaat, dan cita-citamu dimudahkan satu per satu.`,
+ `Semoga kamu makin dewasa, makin kuat, dan selalu membanggakan orang tua.`,
+ `Semoga Allah melindungi setiap langkahmu, melapangkan rezekimu, dan mengabulkan doa-doa baikmu. Aamiin 🤲`
 ];
 const KADO = [
  "🎟️ Kupon: 1x traktir makan atau minum di tempat pilihanmu.",
  "🤗 Kupon: 1x jadi pendengar setia saat kamu butuh cerita.",
- "🎶 Kupon: 1x hari nongkrong bareng, kamu yang pilih tempatnya."
+ "🍈 Kupon: 1x makan durian bareng, kamu yang pilih duriannya."
 ];
 const PENUTUP = ["Happy Birthday, "+NAMA+" 🎂","Makasih sudah jadi teman yang luar biasa. Semoga semua doamu terkabul 💖"];
 const LAGU_FILE = "about.mp3";          // taruh file lagunya di folder yang sama
 const LAGU_JUDUL = "Lagu kesukaan kamu"; // tulis judul + penyanyi
 const FOTO = ["p10.png","p1.png","p2.png","p3.png","p4.png","p5.png"]; // ganti dengan nama foto kalian
 const TANGGAL_KENAL = ""; // isi format "2022-05-20" (kapan kalian mulai berteman) untuk menampilkan hitungan hari, kosongkan kalau tidak mau
-const CAP = ["Seru banget 😆","Senyummu ✨","Kita 🌷","Momen manis 🍓","Selalu 💞","Favorit 🎀"];
+const CAP = ["Cantik 🌸","Manis 🍓","Lucu 🐣","Baik hati 🤍","Ceria ☀️","Spesial ✨"];
 const ALASAN = ["Kamu bikin suasana jadi lebih seru","Senyummu bikin orang ikut senyum","Kamu pendengar yang baik","Kamu selalu ada pas dibutuhin","Tawamu menular","Karena kamu itu kamu, "+NAMA+" 💗"];
 /* ============================= */
 
 const $=id=>document.getElementById(id);
 const show=id=>{document.querySelectorAll(".page").forEach(p=>p.classList.remove("on"));$(id).classList.add("on")};
-document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){burst(e.clientX,e.clientY,14);startMusic();show(b.dataset.go);if(b.dataset.go==="p5")finale();if(b.dataset.go==="pF")buildHeart();if(b.dataset.go==="pG")buildGallery();if(b.dataset.go==="pR")buildWhy()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){burst(e.clientX,e.clientY,14);startMusic();show(b.dataset.go);if(b.dataset.go==="p5")finale();if(b.dataset.go==="pF")buildHeart();if(b.dataset.go==="pG")buildGallery();if(b.dataset.go==="pR")buildWhy();if(b.dataset.go==="pM")startGame()}});
 
 /* canvas: balon, konfeti, hati */
 const cv=$("fx"),cx=cv.getContext("2d");let W,H;
@@ -336,6 +353,69 @@ function buildWhy(){
   $("whys").appendChild(c);
  });
 }
+
+/* game tangkap durian */
+let gameOn=false;
+function startGame(){
+ if(gameOn)return;gameOn=true;
+ const c=$("game"),g=c.getContext("2d");
+ const w=c.width=c.clientWidth,h=c.height=c.clientHeight;
+ let x=w/2,skor=0,t=0,items=[];
+ const geser=e=>{x=Math.max(28,Math.min(w-28,e.clientX-c.getBoundingClientRect().left))};
+ c.onpointerdown=geser;c.onpointermove=geser;
+ (function main(){
+  if(++t%34===0){const r=Math.random();items.push({x:24+Math.random()*(w-48),y:-20,v:2+Math.random()*1.5,e:r<.55?"🍈":r<.8?"💖":"💣"})}
+  g.clearRect(0,0,w,h);g.textAlign="center";g.fillStyle="#000";g.font="34px serif";
+  for(let i=items.length-1;i>=0;i--){
+   const o=items[i];o.y+=o.v;g.fillText(o.e,o.x,o.y);
+   if(o.y>h-50&&o.y<h-14&&Math.abs(o.x-x)<38){
+    skor=Math.max(0,skor+(o.e==="💣"?-2:o.e==="🍈"?2:1));items.splice(i,1);
+    $("skor").textContent="Poin: "+skor+" / 17 (hindari bom 💣)";
+   }else if(o.y>h+30)items.splice(i,1);
+  }
+  g.font="52px serif";g.fillText("🧺",x,h-12);
+  if(skor<17)return requestAnimationFrame(main);
+  $("skor").textContent="Hore, kamu menang! 🎉";confetti(150);
+  $("toG").style.display="inline-block";$("toG").classList.add("pulse");
+ })();
+}
+
+/* tambahan: umur 17 dan jam berjalan */
+function umur(){
+ const now=new Date();let y=now.getFullYear();
+ if(now<new Date(y,11,14))y--;
+ const s=Math.floor((now-new Date(y,11,14))/1000),d=Math.floor(s/86400),j=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;
+ const tgl=now.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ document.querySelectorAll(".umur").forEach(el=>el.innerHTML=`<b>17 Seventeen</b>Lahir 14 Desember 2009<br>${tgl}, ${now.toLocaleTimeString("id-ID")}<br><strong>${y-2009} tahun ${d} hari ${j} jam ${m} menit ${s%60} detik</strong>`);
+}
+umur();setInterval(umur,1000);
+
+/* menu rahasia: ketuk judul halaman pertama 3x */
+const menu=document.createElement("div");
+menu.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:8;display:none;flex-wrap:wrap;gap:6px;justify-content:center;background:rgba(255,255,255,.92);padding:10px;border-radius:18px";
+menu.innerHTML=[["p1","Awal"],["p2","Kue"],["p3","Surat"],["pF","Hati"],["pG","Galeri"],["pR","Spesial"],["pM","Game"],["p4","Kado"],["p5","Penutup"]].map(([id,n])=>`<button data-go="${id}" style="font-size:13px;padding:8px 12px">${n}</button>`).join("")+'<button id="tutup" style="font-size:13px;padding:8px 12px">✖</button>';
+document.body.appendChild(menu);
+let buka3=0;
+$("t1").onclick=()=>{if(++buka3>=3){menu.style.display="flex";buka3=0}};
+$("tutup").onclick=()=>{menu.style.display="none"};
+
+/* hitung mundur: tombol muncul saat waktunya tiba */
+const WAKTU_BUKA=new Date(2026,11,14,0,0,0); // 14 Desember 2026, jam 00.00
+let jalan;
+function mundur(){
+ const s=Math.ceil((WAKTU_BUKA-Date.now())/1000);
+ if(s>0){$("mundur").innerHTML=`Kejutan terbuka dalam<b>${Math.floor(s/86400)} hari ${Math.floor(s/3600)%24} jam ${Math.floor(s/60)%60} menit ${s%60} detik</b>`;return}
+ clearInterval(jalan);$("mundur").style.display="none";
+ $("buka").style.display="inline-block";$("buka").classList.add("pulse");confetti(120);
+}
+jalan=setInterval(mundur,1000);mundur();
+/* pintu rahasia: ketuk kotak hitung mundur 5x untuk membuka lebih awal */
+let ketuk=0;
+$("mundur").onclick=()=>{
+ if(++ketuk<5)return;
+ clearInterval(jalan);$("mundur").style.display="none";
+ $("buka").style.display="inline-block";$("buka").classList.add("pulse");
+};
 </script>
 </body>
 </html>
