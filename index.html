@@ -202,8 +202,8 @@ background:linear-gradient(135deg,#ffc2d9,var(--lav));box-shadow:0 8px 18px rgba
 const NAMA = "Syifa";
 const SURAT = [
  `Hai ${NAMA} 💗`,
- `Selamat ulang tahun yang ke-17! Selamat Sweet Seventeen 🎉`,
- `Semoga di umur 17 ini kamu selalu diberi kesehatan, umur yang berkah, dan hati yang tenang.`,
+ `Selamat ulang tahun yang ke-18! 🎉`,
+ `Semoga di umur 18 ini kamu selalu diberi kesehatan, umur yang berkah, dan hati yang tenang.`,
  `Semoga sekolahmu lancar, ilmumu bermanfaat, dan cita-citamu dimudahkan satu per satu.`,
  `Semoga kamu makin dewasa, makin kuat, dan selalu membanggakan orang tua.`,
  `Semoga Allah melindungi setiap langkahmu, melapangkan rezekimu, dan mengabulkan doa-doa baikmu. Aamiin 🤲`
@@ -386,7 +386,7 @@ function umur(){
  if(now<new Date(y,11,14))y--;
  const s=Math.floor((now-new Date(y,11,14))/1000),d=Math.floor(s/86400),j=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;
  const tgl=now.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
- document.querySelectorAll(".umur").forEach(el=>el.innerHTML=`<b>17 Seventeen</b>Lahir 14 Desember 2009<br>${tgl}, ${now.toLocaleTimeString("id-ID")}<br><strong>${y-2009} tahun ${d} hari ${j} jam ${m} menit ${s%60} detik</strong>`);
+ document.querySelectorAll(".umur").forEach(el=>el.innerHTML=`<b>18 </b>Lahir 14 Desember 2008<br>${tgl}, ${now.toLocaleTimeString("id-ID")}<br><strong>${y-2008} tahun ${d} hari ${j} jam ${m} menit ${s%60} detik</strong>`);
 }
 umur();setInterval(umur,1000);
 
